@@ -24,6 +24,37 @@ const Layout = () => {
     }
   }, [mobileMenuOpen])
 
+  // Reveal .fade-in-up sections across all routes
+  useEffect(() => {
+    const elements = document.querySelectorAll('.fade-in-up:not(.visible)')
+    if (elements.length === 0) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      elements.forEach((el) => el.classList.add('visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+            obs.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.01
+      }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+
+    return () => observer.disconnect()
+  }, [location.pathname])
+
   const handleOpenContact = (scope?: string) => {
     setContactPresetScope(scope)
     setContactModalOpen(true)

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import SpotlightCard from '../components/SpotlightCard'
 
 const ReadsPage = () => {
-  const [activeTab, setActiveTab] = useState<'all' | 'essays' | 'curation'>('all')
+  const [activeTab, setActiveTab] = useState<'all' | 'essay' | 'curation'>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
   const writtenPosts = [
@@ -127,14 +127,16 @@ const ReadsPage = () => {
       <div className="flex flex-col md:flex-row gap-4 sm:gap-6 justify-between items-stretch md:items-center mb-8 sm:mb-12 fade-in-up">
         {/* Filter Pills */}
         <div className="flex overflow-x-auto no-scrollbar gap-2 -mx-5 px-5 sm:mx-0 sm:px-0">
-          {[
-            { id: 'all', label: 'All Posts' },
-            { id: 'essay', label: 'Case Studies & Essays' },
-            { id: 'curation', label: 'Curated Notes' }
-          ].map(tab => (
+          {(
+            [
+              { id: 'all', label: 'All Posts' },
+              { id: 'essay', label: 'Case Studies & Essays' },
+              { id: 'curation', label: 'Curated Notes' }
+            ] as const
+          ).map(tab => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as 'all' | 'essays' | 'curation')}
+              onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 sm:px-4 py-2 font-label-caps text-[11px] sm:text-xs rounded-full transition-all duration-200 shrink-0 active:scale-95 ${
                 activeTab === tab.id
                   ? 'bg-zinc-950 text-white font-medium shadow-sm'

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, ShoppingBag, Server, Zap, Code, ArrowUpRight, MessageSquare } from 'lucide-react'
 import { Link, useOutletContext } from 'react-router-dom'
@@ -29,29 +28,6 @@ const itemVariants = {
 
 const HomePage = () => {
   const { handleOpenContact } = useOutletContext<OutletContextType>()
-
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.1
-    }
-
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible')
-          obs.unobserve(entry.target)
-        }
-      })
-    }, observerOptions)
-
-    document.querySelectorAll('.fade-in-up').forEach(el => {
-      observer.observe(el)
-    })
-
-    return () => observer.disconnect()
-  }, [])
 
   const engineeringLogs = [
     {
