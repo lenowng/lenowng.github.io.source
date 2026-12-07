@@ -40,9 +40,8 @@ x-data="{
         <li><strong>Lighthouse Perf:</strong> Consistently 90+ on mobile.</li>
       </ul>
 
-      <div style={{ marginTop: '2rem', padding: '1rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)' }}>
-        <div className="mono text-muted" style={{ marginBottom: '1rem' }}>SYSTEM_DIAGRAM:</div>
-
+      <div className="mt-8 mb-6 p-4 rounded-xl border border-zinc-200 bg-zinc-50">
+        <div className="font-mono text-xs text-zinc-500">SYSTEM_DIAGRAM:</div>
       </div>
 
       <p>We proved that cleanly engineered Liquid themes deliver sub-second mobile performance without unnecessary complexity.</p>

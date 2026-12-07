@@ -13,12 +13,15 @@ interface BlogPostLayoutProps {
 
 const BlogPostLayout: React.FC<BlogPostLayoutProps> = ({ title, date, readTime, tags, children }) => {
   return (
-    <div className="blog-post-container" style={{ maxWidth: '800px', margin: '0 auto', padding: '120px 2rem 80px' }}>
+    <div className="blog-post-container max-w-[800px] mx-auto px-5 sm:px-8 pt-28 sm:pt-32 pb-20">
 
       {/* Back Button */}
-      <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', marginBottom: '3rem', textDecoration: 'none', fontSize: '0.9rem' }}>
+      <Link
+        to="/reads"
+        className="inline-flex items-center gap-2 text-zinc-500 hover:text-zinc-950 transition-colors mb-10 text-sm font-medium no-underline"
+      >
         <ArrowLeft size={16} />
-        <span className="mono">BACK_TO_HQ</span>
+        <span className="font-label-caps text-xs uppercase tracking-wider">Back to Digest</span>
       </Link>
 
       {/* Header */}
@@ -26,24 +29,29 @@ const BlogPostLayout: React.FC<BlogPostLayoutProps> = ({ title, date, readTime, 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        style={{ marginBottom: '4rem' }}
+        className="mb-12 sm:mb-16"
       >
-        <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+        <div className="flex gap-2 mb-5 flex-wrap">
           {tags.map(tag => (
-            <span key={tag} className="tag mono" style={{ borderColor: 'var(--accent-primary)', color: 'var(--accent-primary)' }}>{tag}</span>
+            <span
+              key={tag}
+              className="font-label-caps text-[10px] text-zinc-600 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1"
+            >
+              {tag}
+            </span>
           ))}
         </div>
-        <h1 className="brand-font" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.1, marginBottom: '2rem' }}>
+        <h1 className="font-display-lg text-3xl sm:text-5xl text-zinc-950 tracking-tight font-normal leading-tight mb-6">
           {title}
         </h1>
-        <div style={{ display: 'flex', gap: '2rem', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)' }}>
-            <Calendar size={16} />
-            <span className="mono" style={{ fontSize: '0.8rem' }}>{date}</span>
+        <div className="flex gap-6 border-t border-zinc-200 pt-5 text-zinc-500">
+          <div className="flex items-center gap-2">
+            <Calendar size={15} />
+            <span className="font-mono text-xs">{date}</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)' }}>
-            <Clock size={16} />
-            <span className="mono" style={{ fontSize: '0.8rem' }}>{readTime}</span>
+          <div className="flex items-center gap-2">
+            <Clock size={15} />
+            <span className="font-mono text-xs">{readTime}</span>
           </div>
         </div>
       </motion.div>
@@ -60,67 +68,86 @@ const BlogPostLayout: React.FC<BlogPostLayoutProps> = ({ title, date, readTime, 
 
       <style>{`
         .blog-content {
-          font-size: 1.1rem;
+          font-size: 1.0625rem;
           line-height: 1.8;
-          color: var(--text-secondary);
+          color: #3f3f46;
         }
         
         .blog-content h2 {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 2rem;
-          color: var(--text-primary);
-          margin-top: 4rem;
-          margin-bottom: 1.5rem;
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          font-size: 1.75rem;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          color: #09090b;
+          margin-top: 3.5rem;
+          margin-bottom: 1.25rem;
+          line-height: 1.25;
         }
 
         .blog-content h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            color: var(--text-primary);
-            margin-top: 3rem;
-            margin-bottom: 1rem;
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          font-size: 1.35rem;
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          color: #09090b;
+          margin-top: 2.5rem;
+          margin-bottom: 1rem;
+          line-height: 1.3;
         }
 
         .blog-content p {
-          margin-bottom: 2rem;
+          margin-bottom: 1.5rem;
         }
 
         .blog-content ul {
-          margin-bottom: 2rem;
+          list-style-type: disc;
+          margin-bottom: 1.75rem;
+          padding-left: 1.5rem;
+        }
+
+        .blog-content ol {
+          list-style-type: decimal;
+          margin-bottom: 1.75rem;
           padding-left: 1.5rem;
         }
 
         .blog-content li {
-          margin-bottom: 0.8rem;
+          margin-bottom: 0.65rem;
         }
 
         .blog-content strong {
-          color: var(--text-primary);
+          color: #09090b;
+          font-weight: 600;
         }
 
         .blog-content code {
-            font-family: 'JetBrains Mono', monospace;
-            background: rgba(255,255,255,0.1);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.9em;
-            color: var(--accent-primary);
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+          background: #f4f4f5;
+          border: 1px solid #e4e4e7;
+          padding: 0.125rem 0.375rem;
+          border-radius: 6px;
+          font-size: 0.875em;
+          color: #09090b;
         }
 
         .blog-content pre {
-            background: #0D1117;
-            padding: 1.5rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255,255,255,0.05);
+          background: #09090b;
+          color: #f4f4f5;
+          padding: 1.25rem 1.5rem;
+          border-radius: 12px;
+          overflow-x: auto;
+          margin-bottom: 2rem;
+          border: 1px solid #27272a;
+          line-height: 1.65;
         }
 
         .blog-content pre code {
-            background: transparent;
-            padding: 0;
-            color: var(--text-secondary);
-            font-size: 0.85em;
+          background: transparent;
+          border: none;
+          padding: 0;
+          color: #f4f4f5;
+          font-size: 0.875rem;
+          white-space: pre;
         }
       `}</style>
     </div>
